@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GateCraft (Lite) - Digital Logic Simulator</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">GC</span>
+          <div>
+            <h1>GateCraft <span class="badge">LITE</span></h1>
+            <p class="subtitle">Fixed-Grid Double-Buffered Digital Logic Workbench</p>
+          </div>
+        </div>
+
+        <div class="sim-controls" role="group" aria-label="Simulation loop controls">
+          <button type="button" id="playPauseBtn" class="btn btn-primary" aria-pressed="true">
+            Pause
+          </button>
+          <button type="button" id="stepBtn" class="btn btn-ghost">Step</button>
+          <label class="speed-control" for="tickSpeedSlider">
+            Speed: <strong id="tickSpeedLabel">4 Hz</strong>
+            <input id="tickSpeedSlider" type="range" min="1" max="15" step="1" value="4" />
+          </label>
+          <span class="tick-pill" id="tickCounterPill">Tick: 0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container workbench-layout">
+      <aside class="panel sidebar" aria-label="Components, presets, and file actions">
+        <section class="side-group" aria-labelledby="components-heading">
+          <h2 id="components-heading">Add Component</h2>
+          <div class="component-grid">
+            <button type="button" class="add-btn" data-type="INPUT">+ Toggle In</button>
+            <button type="button" class="add-btn" data-type="LED">+ LED Out</button>
+            <button type="button" class="add-btn" data-type="AND">+ AND</button>
+            <button type="button" class="add-btn" data-type="OR">+ OR</button>
+            <button type="button" class="add-btn" data-type="NOT">+ NOT</button>
+            <button type="button" class="add-btn" data-type="XOR">+ XOR</button>
+            <button type="button" class="add-btn" data-type="NOR">+ NOR</button>
+            <button type="button" class="add-btn" data-type="CLOCK">+ Clock</button>
+          </div>
+        </section>
+
+        <section class="side-group" aria-labelledby="presets-heading">
+          <h2 id="presets-heading">Demo Presets</h2>
+          <div class="preset-stack">
+            <button type="button" class="btn btn-accent preset-btn" data-preset="sr-latch">
+              Load SR-Latch
+            </button>
+            <button type="button" class="btn btn-ghost preset-btn" data-preset="half-adder">
+              Load Half Adder
+            </button>
+            <button type="button" class="btn btn-ghost preset-btn" data-preset="oscillator">
+              Load Clocked Oscillator
+            </button>
+          </div>
+        </section>
+
+        <section class="side-group" aria-labelledby="storage-heading">
+          <h2 id="storage-heading">Circuit JSON &amp; Board</h2>
+          <div class="action-grid">
+            <button type="button" id="exportJsonBtn" class="btn btn-ghost">Export JSON</button>
+            <button type="button" id="importJsonBtn" class="btn btn-ghost">Import JSON</button>
+            <button type="button" id="clearBoardBtn" class="btn btn-danger">Clear Board</button>
+          </div>
+          <input id="importFileInput" type="file" accept=".json,application/json" hidden />
+          <p class="meta-line" id="graphStatsText">Gates: 0 | Wires: 0 | Next ID: 1</p>
+        </section>
+
+        <p class="status-banner" id="statusBanner" role="status" aria-live="polite">
+          Click an Output pin (right) then an Input pin (left) to wire. Click a wire to delete it.
+        </p>
+      </aside>
+
+      <section class="workspace-col">
+        <div class="board-scroll-wrap">
+          <div
+            id="circuitBoard"
+            class="circuit-board"
+            role="application"
+            aria-label="980 by 540 fixed-grid logic circuit canvas"
+          >
+            <svg
+              id="wireLayer"
+              class="wire-layer"
+              viewBox="0 0 980 540"
+              width="980"
+              height="540"
+              aria-hidden="true"
+            >
+              <path id="draftWire" class="wire-draft" d="" hidden></path>
+              <g id="wiresGroup"></g>
+            </svg>
+            <div id="gatesLayer" class="gates-layer"></div>
+          </div>
+        </div>
+
+        <section class="panel timing-panel" aria-labelledby="timing-heading">
+          <div class="timing-header">
+            <h2 id="timing-heading">Live Signal Timing Diagram</h2>
+            <div class="legend">
+              <span class="leg-item"><i class="dot dot-high"></i> HIGH (1)</span>
+              <span class="leg-item"><i class="dot dot-low"></i> LOW (0)</span>
+            </div>
+          </div>
+          <canvas id="timingCanvas" width="940" height="108" aria-label="Square wave timing trace"></canvas>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
